@@ -50,6 +50,11 @@ export default {
     clientSecret: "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",
   },
   models: [
+    { id: "gemini-helium-xhigh", name: "Gemini Helium (XHigh)", upstreamModelId: "gemini-helium-xhigh(xhigh)" },
+    { id: "gemini-helium-high", name: "Gemini Helium (High)", upstreamModelId: "gemini-helium-high(high)" },
+    { id: "gemini-helium-medium", name: "Gemini Helium (Medium)", upstreamModelId: "gemini-helium-medium(medium)" },
+    { id: "gemini-helium-low", name: "Gemini Helium (Low)", upstreamModelId: "gemini-helium-low(low)" },
+    { id: "gemini-helium", name: "Gemini Helium", upstreamModelId: "gemini-helium-high(high)" },
     { id: "gemini-4-hydrogen-xhigh", name: "Gemini 4 Hydrogen (XHigh)", upstreamModelId: "gemini-4-hydrogen-xhigh(xhigh)" },
     { id: "gemini-4-hydrogen-high", name: "Gemini 4 Hydrogen (High)", upstreamModelId: "gemini-4-hydrogen-high(high)" },
     { id: "gemini-4-hydrogen-medium", name: "Gemini 4 Hydrogen (Medium)", upstreamModelId: "gemini-4-hydrogen-medium(medium)" },

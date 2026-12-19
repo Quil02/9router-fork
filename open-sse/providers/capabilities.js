@@ -585,6 +585,9 @@ export const PATTERN_CAPABILITIES = [
 
   // ── Gemini (all 2.0+ multimodal + google_search grounding, 1M ctx) ─
   { pattern: "*gemini*image*",  caps: { vision: true, imageOutput: true, contextWindow: 1048576 } },
+  // Gemini Helium: Hydrogen successor with the same 1M unified window and 64K request cap;
+  // minimal thinking is API-only, while Antigravity tiers start at low.
+  { pattern: "*gemini-helium*", caps: { vision: true, pdf: true, audioInput: true, videoInput: true, reasoning: true, search: true, thinkingFormat: "gemini-level", thinkingCanDisable: false, contextWindow: 1048576, maxOutput: 65536, longDecode: true } },
   // Gemini 4 Hydrogen: text/image/video/audio/PDF in, 1M unified window, 64K per request
   // (models/gemini-4-hydrogen: inputTokenLimit 1048576, outputTokenLimit 65536). Levels in thinkingLevels.js.
   // longDecode: a max_tokens above 64K runs CONTINUATION hops up to 1M (utils/geminiLongDecode.js).
@@ -994,7 +997,8 @@ export function getCapabilitiesForModel(provider, model, catalogProvider = provi
   return refine(null, catalogProvider, model, provider);
 }
 
-// Gemini 4 (Hydrogen/Carbon/Argon) drops sampling params and requires functionResponse-last merged user turns.
+// Gemini 4-era models (including Helium, whose id drops the "4") drop sampling params
+// and require functionResponse-last merged user turns.
 export function isGemini4Model(model) {
-  return /(?:^|\/)gemini-4(?:$|[-.])/i.test(String(model || ""));
+  return /(?:^|\/)(?:gemini-4(?:$|[-.])|gemini-helium(?:$|-))/i.test(String(model || ""));
 }

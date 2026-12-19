@@ -52,7 +52,8 @@ function isChatRequest(tool, req) {
 const MODEL_SYNONYMS = {
   antigravity: {
     "gemini-default": "gemini-3.8-flash-medium",
-    // Hydrogen tiers keep their own slot; a bare id takes the model's default "high" tier.
+    // Helium/Hydrogen tiers keep their own slot; a bare id takes the default "high" tier.
+    "gemini-helium": "gemini-helium-high",
     "gemini-4-hydrogen": "gemini-4-hydrogen-high",
     "gemini-3.5-flash-high": "gemini-3.8-flash-high",
     "gemini-3.5-flash-medium": "gemini-3.8-flash-medium",
